@@ -1,0 +1,220 @@
+{
+  "purpose": "Synthetic, offline, zero payments. ucanto plus parallel EIP-712 policy, not varsig v1.",
+  "unit": "test-milli-USDFC",
+  "codec": "0.9.1",
+  "owner": "did:key:z6MkqGrYqgkk9pwembjDEWRc5f6h5yn8NXH4Y3v2DLzgdCRS",
+  "agent": "did:key:z6MkwKA6RjrD4zbkmYFQG9eAcHHLRDxRyGrHVgMBDFRjUz5r",
+  "receiver": "did:key:z6MkvMs1y7WpaVahps2oJRN4pXngs6fyJHET23HyTZDNc9b2",
+  "grantCID": "bafyreif2j27xg5ouhs6c4lgjifsq2cvlb2vaz7wkcouqp5a36adzyco6va",
+  "grantBlock": "qWFzWETtoQNABhfH/3RhPOtur1ZkijOnUTWfZrd3dCW9skIuBmdtzVkyOOlqOjC3csnUOxANOWdykWRk2J/HcK2kx9K6cK/tDGF2ZTAuOS4xY2F0dIGjYm5io2J0b3g4ZGlkOmtleTp6Nk1rdk1zMXk3V3BhVmFocHMyb0pSTjRwWG5nczZmeUpIRVQyM0h5VFpETmM5YjJjY2FwGScQZHVuaXRwdGVzdC1taWxsaS1VU0RGQ2NjYW5rbGFiL3Jlc2VydmVkd2l0aHgcdXJuOmZpeHR1cmU6c3RvcmFnZS1iYXRjaC0wN2NhdWRYIu0B+oNNZlmBRTLsNrz1SPpccyhXjctjg862akVnOIpdX3VjZXhwGmtTDIBjaXNzWCLtAaDGLnFnCFMwFuC73fUed59Y7u7RFf5D6pF4lv37DxmFY25iZhprSdIAY25uY2lmaXh0dXJlLTFjcHJmgA==",
+  "approval": {
+    "typed": {
+      "domain": {
+        "name": "Receipt Lab (offline)",
+        "version": "0.1",
+        "chainId": 31337
+      },
+      "types": {
+        "StorageLimit": [
+          {
+            "name": "delegationCID",
+            "type": "string"
+          },
+          {
+            "name": "agentDID",
+            "type": "string"
+          },
+          {
+            "name": "serviceDID",
+            "type": "string"
+          },
+          {
+            "name": "scope",
+            "type": "string"
+          },
+          {
+            "name": "action",
+            "type": "string"
+          },
+          {
+            "name": "unit",
+            "type": "string"
+          },
+          {
+            "name": "cumulativeLimit",
+            "type": "uint64"
+          },
+          {
+            "name": "start",
+            "type": "uint64"
+          },
+          {
+            "name": "expires",
+            "type": "uint64"
+          }
+        ]
+      },
+      "primaryType": "StorageLimit",
+      "message": {
+        "delegationCID": "bafyreif2j27xg5ouhs6c4lgjifsq2cvlb2vaz7wkcouqp5a36adzyco6va",
+        "agentDID": "did:key:z6MkwKA6RjrD4zbkmYFQG9eAcHHLRDxRyGrHVgMBDFRjUz5r",
+        "serviceDID": "did:key:z6MkvMs1y7WpaVahps2oJRN4pXngs6fyJHET23HyTZDNc9b2",
+        "scope": "urn:fixture:storage-batch-07",
+        "action": "lab/reserve",
+        "unit": "test-milli-USDFC",
+        "cumulativeLimit": "10000",
+        "start": "1800000000",
+        "expires": "1800604800"
+      }
+    },
+    "testAddress": "0x0BE6A0f60f1acA3CAc15727b9FB31b46e1537a43",
+    "typedSignature": "0xbd8134bc7213354c233a902153d0d0b1873b76dcb770bbca0ea2c2e0f3edce433004b369b6e60592bbdf4dedf8831d4d4efc647ed64a1665e7651eeca30687181c",
+    "digest": "0xefb08fabfa70269038f92d73dc0bcdc9664cd7da1041f020877b8de0457d7f13"
+  },
+  "cases": [
+    {
+      "label": "Before window",
+      "time": 1799999999,
+      "revoked": false,
+      "requestCID": "bafyreibjw46qbn7qfbaqx5lk637ysu6m6ltr7xlo6tqrvc3bs4rrrvdmpq",
+      "requestBlock": "qWFzWETtoQNA5XxCBeOhUYg80SqFEAFbDE7+8FYscIXBlb4YeT5y6l6Bl088tYXof9UHkSXo3Nc3+N5H3U5B0Gmo622IvXSUAGF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50GRdwY2NhbmtsYWIvcmVzZXJ2ZWR3aXRoeBx1cm46Zml4dHVyZTpzdG9yYWdlLWJhdGNoLTA3Y2F1ZFgi7QHsWQyINScbyrhGcVK0Ey7LWSlKK+1hm6ysrG976F/7HWNleHAaa1MMgGNpc3NYIu0B+oNNZlmBRTLsNrz1SPpccyhXjctjg862akVnOIpdX3VjbmJmGmtJ0gBjbm5jZWZpcnN0Y3ByZoHYKlglAAFxEiC6Tr9zddQ8vC4syUFlDQqrDqoM/soTqQf0G/AHnAneqA==",
+      "outcome": "too-early",
+      "before": 0,
+      "after": 0,
+      "receiptCID": "bafyreifvfppqm7cs6evbdkxabrft4bteepqq5i2xmpjdoyzoclvs4nktky",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbml0b28tZWFybHlpc2ltdWxhdGVk9WNwcmaAY3JhbtgqWCUAAXESICm3PQC38ChBC/Vq9v+JU8zy5x/dbvThGothlyMY1Gx8ZG1ldGGgY3NpZ1hE7aEDQC6ldUfNgJiT6yMjCfsop3Joa2NZyFBRfEfg6I9j/HmiTFt40JnGb0n1ILTqF98WQcROEJ8Nk2pZm8ywFJASsAs="
+    },
+    {
+      "label": "First synthetic storage reservation",
+      "time": 1800000000,
+      "revoked": false,
+      "requestCID": "bafyreibjw46qbn7qfbaqx5lk637ysu6m6ltr7xlo6tqrvc3bs4rrrvdmpq",
+      "requestBlock": "qWFzWETtoQNA5XxCBeOhUYg80SqFEAFbDE7+8FYscIXBlb4YeT5y6l6Bl088tYXof9UHkSXo3Nc3+N5H3U5B0Gmo622IvXSUAGF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50GRdwY2NhbmtsYWIvcmVzZXJ2ZWR3aXRoeBx1cm46Zml4dHVyZTpzdG9yYWdlLWJhdGNoLTA3Y2F1ZFgi7QHsWQyINScbyrhGcVK0Ey7LWSlKK+1hm6ysrG976F/7HWNleHAaa1MMgGNpc3NYIu0B+oNNZlmBRTLsNrz1SPpccyhXjctjg862akVnOIpdX3VjbmJmGmtJ0gBjbm5jZWZpcnN0Y3ByZoHYKlglAAFxEiC6Tr9zddQ8vC4syUFlDQqrDqoM/soTqQf0G/AHnAneqA==",
+      "outcome": "approved",
+      "before": 0,
+      "after": 6000,
+      "receiptCID": "bafyreih5msi34zbcrmczctihfrxvfs4iqua7rvkeevchmv5lq4omkw4gk4",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFib2ujZHVuaXRwdGVzdC1taWxsaS1VU0RGQ2V0b3RhbBkXcGlzaW11bGF0ZWT1Y3ByZoBjcmFu2CpYJQABcRIgKbc9ALfwKEEL9Wr2/4lTzPLnH91u9OEai2GXIxjUbHxkbWV0YaBjc2lnWETtoQNAgWerQ4YnLrAZT/J5V/o4Aqs5dLNZbqXpSnXLYwV8DePcAarzVQEE4Q/LIzBWrFGi/10Sp6OwY8+l+G5ghJzVCw=="
+    },
+    {
+      "label": "Same request after simulated lost reply",
+      "time": 1800000001,
+      "revoked": false,
+      "requestCID": "bafyreibjw46qbn7qfbaqx5lk637ysu6m6ltr7xlo6tqrvc3bs4rrrvdmpq",
+      "requestBlock": "qWFzWETtoQNA5XxCBeOhUYg80SqFEAFbDE7+8FYscIXBlb4YeT5y6l6Bl088tYXof9UHkSXo3Nc3+N5H3U5B0Gmo622IvXSUAGF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50GRdwY2NhbmtsYWIvcmVzZXJ2ZWR3aXRoeBx1cm46Zml4dHVyZTpzdG9yYWdlLWJhdGNoLTA3Y2F1ZFgi7QHsWQyINScbyrhGcVK0Ey7LWSlKK+1hm6ysrG976F/7HWNleHAaa1MMgGNpc3NYIu0B+oNNZlmBRTLsNrz1SPpccyhXjctjg862akVnOIpdX3VjbmJmGmtJ0gBjbm5jZWZpcnN0Y3ByZoHYKlglAAFxEiC6Tr9zddQ8vC4syUFlDQqrDqoM/soTqQf0G/AHnAneqA==",
+      "outcome": "replayed",
+      "before": 6000,
+      "after": 6000,
+      "receiptCID": "bafyreih5msi34zbcrmczctihfrxvfs4iqua7rvkeevchmv5lq4omkw4gk4",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFib2ujZHVuaXRwdGVzdC1taWxsaS1VU0RGQ2V0b3RhbBkXcGlzaW11bGF0ZWT1Y3ByZoBjcmFu2CpYJQABcRIgKbc9ALfwKEEL9Wr2/4lTzPLnH91u9OEai2GXIxjUbHxkbWV0YaBjc2lnWETtoQNAgWerQ4YnLrAZT/J5V/o4Aqs5dLNZbqXpSnXLYwV8DePcAarzVQEE4Q/LIzBWrFGi/10Sp6OwY8+l+G5ghJzVCw=="
+    },
+    {
+      "label": "Cumulative excess",
+      "time": 1800000001,
+      "revoked": false,
+      "requestCID": "bafyreigrw5xmev56ym4p52546ghgcee7mmr3q5sy2kkt7dcbsyrnqx6jpa",
+      "requestBlock": "qWFzWETtoQNAzu8cGEZA7PMkmOzWa+PWSRJR6MfjY/KyqA4/gVGWy7PL7mvwdrkXZ9bc/S8yxqLYEHbQi4cNaD2bCYePGGlJB2F2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50GQ+hY2NhbmtsYWIvcmVzZXJ2ZWR3aXRoeBx1cm46Zml4dHVyZTpzdG9yYWdlLWJhdGNoLTA3Y2F1ZFgi7QHsWQyINScbyrhGcVK0Ey7LWSlKK+1hm6ysrG976F/7HWNleHAaa1MMgGNpc3NYIu0B+oNNZlmBRTLsNrz1SPpccyhXjctjg862akVnOIpdX3VjbmJmGmtJ0gBjbm5jZmV4Y2Vzc2NwcmaB2CpYJQABcRIguk6/c3XUPLwuLMlBZQ0Kqw6qDP7KE6kH9BvwB5wJ3qg=",
+      "outcome": "limit",
+      "before": 6000,
+      "after": 6000,
+      "receiptCID": "bafyreidt3ety2jg6gupr3cutyhj3uy2dvdrswwtgow7qnayry2m4dsyely",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbmVsaW1pdGlzaW11bGF0ZWT1Y3ByZoBjcmFu2CpYJQABcRIg0bduwle+wzj+67zxjmEQn2MjuHZY0pU/jEGWIthfyXhkbWV0YaBjc2lnWETtoQNA7+bYV45tT6LGSmRSGuVIhRRO1IOcueUL8LHMmGH7cr3yrowIoi3N1nzHC7oeosMCW1KXkUR5LWt65wSMYgfwAQ=="
+    },
+    {
+      "label": "Different storage scope",
+      "time": 1800000001,
+      "revoked": false,
+      "requestCID": "bafyreifccrfbkeys244a4oxzclon6ycmmwtvlfqoryer4ltnaeyssx5a4m",
+      "requestBlock": "qWFzWETtoQNAGpzDLsbgCYHolL8aqmcn0dF9YhJRNnz1MkTi5s4aj8Ue9iYfqOj2NKQMeCw2qbU1n5QEJL5tuKviQ0wmWiiMCGF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50AWNjYW5rbGFiL3Jlc2VydmVkd2l0aHF1cm46Zml4dHVyZTpvdGhlcmNhdWRYIu0B7FkMiDUnG8q4RnFStBMuy1kpSivtYZusrKxve+hf+x1jZXhwGmtTDIBjaXNzWCLtAfqDTWZZgUUy7Da89Uj6XHMoV43LY4POtmpFZziKXV91Y25iZhprSdIAY25uY2llbHNld2hlcmVjcHJmgdgqWCUAAXESILpOv3N11Dy8LizJQWUNCqsOqgz+yhOpB/Qb8AecCd6o",
+      "outcome": "out-of-scope",
+      "before": 6000,
+      "after": 6000,
+      "receiptCID": "bafyreidqxzyd5id53rcjrw7fgwdzys6tdy3kfpuqwsenlqhgafcqlmsioq",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbmxvdXQtb2Ytc2NvcGVpc2ltdWxhdGVk9WNwcmaAY3JhbtgqWCUAAXESIKIUShUTEtc4Djr5EtzfYExlp1WWDo4JHi5tATEpX6DjZG1ldGGgY3NpZ1hE7aEDQKXSMrvILnuhAV09mAUEXqgmdESBJW95cSxU4Srp/k3M2q/N3BAsT1/3fcnKEvXpYKxarvTc2a7kEhgEmJgNIQ4="
+    },
+    {
+      "label": "Wrong agent",
+      "time": 1800000001,
+      "revoked": false,
+      "requestCID": "bafyreih3q25ikzinelcsd72swqootypociujk4zfxzqnxiilvg3cifzf2i",
+      "requestBlock": "qWFzWETtoQNAnhj3bc7/MlfoNanwRyqOTbhn7BdSUdY/1Q6VlXaimSD1MWQ8gCNP/OhK05wPXzfcSCpFgMFRs8psKfSyCxAqCGF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50FGNjYW5rbGFiL3Jlc2VydmVkd2l0aHgcdXJuOmZpeHR1cmU6c3RvcmFnZS1iYXRjaC0wN2NhdWRYIu0B7FkMiDUnG8q4RnFStBMuy1kpSivtYZusrKxve+hf+x1jZXhwGmtTDIBjaXNzWCLtAdhaX+g35ycObXV3scUcj2AjGIN8Kiu3us+o+jtMv4+EY25iZhprSdIAY25uY2VvdGhlcmNwcmaB2CpYJQABcRIguk6/c3XUPLwuLMlBZQ0Kqw6qDP7KE6kH9BvwB5wJ3qg=",
+      "outcome": "wrong-signer",
+      "before": 6000,
+      "after": 6000,
+      "receiptCID": "bafyreice6rmkprpyuxhsi7m75btln46mbshrxuan6pdmkbwssjo44rhnfy",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbmx3cm9uZy1zaWduZXJpc2ltdWxhdGVk9WNwcmaAY3JhbtgqWCUAAXESIPuGuoVlDSLFIf9StBzp4e4SKJVzJb5g26ELqbYkFyXSZG1ldGGgY3NpZ1hE7aEDQGo6x8EyflVjw6av+XXrQfbyP7k8I3G0fuS8E/vVeQN1VtFOcv6mldU1X2ZkOYfSe0kUzxZ2vB8n5sYUsF4tmQY="
+    },
+    {
+      "label": "Wrong audience",
+      "time": 1800000001,
+      "revoked": false,
+      "requestCID": "bafyreieiozxhi2emtg3nc773cnbp76jm77jseivxwyfrodh5w4nuz5srsm",
+      "requestBlock": "qWFzWETtoQNAZ/wai0ECruKDMax0r5oBWdGpt9EGb/f5TLWPpCjNZnrqogmM+6e7epTmtae+o/xymIO1q0vvPMuRBQ3xm3SxAmF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50AWNjYW5rbGFiL3Jlc2VydmVkd2l0aHgcdXJuOmZpeHR1cmU6c3RvcmFnZS1iYXRjaC0wN2NhdWRYIu0B2Fpf6DfnJw5tdXexxRyPYCMYg3wqK7e6z6j6O0y/j4RjZXhwGmtTDIBjaXNzWCLtAfqDTWZZgUUy7Da89Uj6XHMoV43LY4POtmpFZziKXV91Y25iZhprSdIAY25uY2V3cm9uZ2NwcmaB2CpYJQABcRIguk6/c3XUPLwuLMlBZQ0Kqw6qDP7KE6kH9BvwB5wJ3qg=",
+      "outcome": "wrong-service",
+      "before": 6000,
+      "after": 6000,
+      "receiptCID": "bafyreia7zi7kuvrzbvvoxfe57tlvit3aitpujlbfw5d7j6ookhmsuzvgom",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbm13cm9uZy1zZXJ2aWNlaXNpbXVsYXRlZPVjcHJmgGNyYW7YKlglAAFxEiCIdm50aIyZttF/+xNC//ks/9MiIre2CxcM/bcbTPZRk2RtZXRhoGNzaWdYRO2hA0Cn2geEabr20bNUICmO213eGW5z1lEfvIMHssgQjhL9pEsfsP+qtK5pABf2cZbOwC3X1V+7uv21vICwKrT9B8UM"
+    },
+    {
+      "label": "No authority",
+      "time": 1800000001,
+      "revoked": false,
+      "requestCID": "bafyreib5i67svqcvzbk6hlw2b3zhvigzsren5embkvksfxwnpwcs37dzkq",
+      "requestBlock": "qWFzWETtoQNAZn1+kFuze5xdL2u1SQfYLhWkIHmfjxdzqWsyAf4PTsFrkouqj6wfTehWFRAk0MzcsoTDI+ephsv4rKCoQONOAmF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50AWNjYW5rbGFiL3Jlc2VydmVkd2l0aHgcdXJuOmZpeHR1cmU6c3RvcmFnZS1iYXRjaC0wN2NhdWRYIu0B7FkMiDUnG8q4RnFStBMuy1kpSivtYZusrKxve+hf+x1jZXhwGmtTDIBjaXNzWCLtAfqDTWZZgUUy7Da89Uj6XHMoV43LY4POtmpFZziKXV91Y25iZhprSdIAY25uY2dtaXNzaW5nY3ByZoA=",
+      "outcome": "missing-proof",
+      "before": 6000,
+      "after": 6000,
+      "receiptCID": "bafyreiaqmvwod7qqepye4zwwzcr7qekjy7qi3h672hrh47zoircqzt2br4",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbm1taXNzaW5nLXByb29maXNpbXVsYXRlZPVjcHJmgGNyYW7YKlglAAFxEiA9R78qwFXIVeOu2g7yeqDZlEjekYFVVSLezX2FLfx5VGRtZXRhoGNzaWdYRO2hA0DEcQjeb/gU/M4oefYc+I1VAKwv9np5JkEAoMOIVXAMCk3RvQtEDJbWbdl6jBER9F7RHIlG0t9J3E+JHIcn7SsB"
+    },
+    {
+      "label": "Negative amount",
+      "time": 1800000001,
+      "revoked": false,
+      "requestCID": "bafyreihhctks3iaqkm3fxje26sftu45fba2j6fhh4ladmdqwhdewuxtawy",
+      "requestBlock": "qWFzWETtoQNAyLxDPV8nLtt1zrULMKaRQuhFRR932nsbp+GayCZoRojRH3hwBv6x4NOSH2U/rP8HmsUUWuNMHD9mMUvJCLZ4BmF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50IGNjYW5rbGFiL3Jlc2VydmVkd2l0aHgcdXJuOmZpeHR1cmU6c3RvcmFnZS1iYXRjaC0wN2NhdWRYIu0B7FkMiDUnG8q4RnFStBMuy1kpSivtYZusrKxve+hf+x1jZXhwGmtTDIBjaXNzWCLtAfqDTWZZgUUy7Da89Uj6XHMoV43LY4POtmpFZziKXV91Y25iZhprSdIAY25uY2R6ZXJvY3ByZoHYKlglAAFxEiC6Tr9zddQ8vC4syUFlDQqrDqoM/soTqQf0G/AHnAneqA==",
+      "outcome": "invalid-amount",
+      "before": 6000,
+      "after": 6000,
+      "receiptCID": "bafyreieovk6e3cosw6obgt2wy2jqb4a6mm443nxfr7hqfi3ayl5vg6hgiu",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbm5pbnZhbGlkLWFtb3VudGlzaW11bGF0ZWT1Y3ByZoBjcmFu2CpYJQABcRIg5xTVLaAQUzZbpJr0izpzpQg0nxTn4sA2DhY4yWpeYLZkbWV0YaBjc2lnWETtoQNAwIuyeeQawS6pfPSSSeA2cDwKdd2xy9pP7fxSzubrS7v3WHfWCXoiNKppf9TYYXIBeTHxuvZplALvkSRwrUSYCw=="
+    },
+    {
+      "label": "At cumulative limit",
+      "time": 1800000001,
+      "revoked": false,
+      "requestCID": "bafyreig2e7uu3vk2gnozim4c3zfydrtisrpl6nxhxhzafdeyullu4ytehu",
+      "requestBlock": "qWFzWETtoQNAw1qAQDdYyY5HFNTRjA8pOGshIOLtyby9tMjWFDjAYahcU6KaIc7d1O8PehHAeTiitQGhQngC3K1PGo61shDnDWF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50GQ+gY2NhbmtsYWIvcmVzZXJ2ZWR3aXRoeBx1cm46Zml4dHVyZTpzdG9yYWdlLWJhdGNoLTA3Y2F1ZFgi7QHsWQyINScbyrhGcVK0Ey7LWSlKK+1hm6ysrG976F/7HWNleHAaa1MMgGNpc3NYIu0B+oNNZlmBRTLsNrz1SPpccyhXjctjg862akVnOIpdX3VjbmJmGmtJ0gBjbm5jZnNlY29uZGNwcmaB2CpYJQABcRIguk6/c3XUPLwuLMlBZQ0Kqw6qDP7KE6kH9BvwB5wJ3qg=",
+      "outcome": "approved",
+      "before": 6000,
+      "after": 10000,
+      "receiptCID": "bafyreiascgioeeu5ftufvaaccbmx7idwnfap5kf5rqbnerc46pbigwr7da",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFib2ujZHVuaXRwdGVzdC1taWxsaS1VU0RGQ2V0b3RhbBknEGlzaW11bGF0ZWT1Y3ByZoBjcmFu2CpYJQABcRIg2ifpTdVaM12UM4LeS4HGaJRevzbnufICjJii105iZD1kbWV0YaBjc2lnWETtoQNA0wx5yLulQpnh9CkGsECTCRmS4G9UxkF9UqPgvMuC2zHUxHxdLPHdKGklaYWKELe+FfwVPoCcTE0SoEjwA3cnCQ=="
+    },
+    {
+      "label": "Expired at boundary",
+      "time": 1800604800,
+      "revoked": false,
+      "requestCID": "bafyreid7rcyqsgnvu2nql6yg3mz64cbsjbhyvkgdcyvshyvsdm6bcwbsi4",
+      "requestBlock": "qWFzWETtoQNAfaAi5KPXeJ54lcQ5LSyctCNu8NEDELfRWOeKUbAUDcI6erQLhVqpzX6MOufFzh3ineMGLY3xDGJe2O2Y6LCQDWF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50AWNjYW5rbGFiL3Jlc2VydmVkd2l0aHgcdXJuOmZpeHR1cmU6c3RvcmFnZS1iYXRjaC0wN2NhdWRYIu0B7FkMiDUnG8q4RnFStBMuy1kpSivtYZusrKxve+hf+x1jZXhwGmtTDIBjaXNzWCLtAfqDTWZZgUUy7Da89Uj6XHMoV43LY4POtmpFZziKXV91Y25iZhprSdIAY25uY2dleHBpcmVkY3ByZoHYKlglAAFxEiC6Tr9zddQ8vC4syUFlDQqrDqoM/soTqQf0G/AHnAneqA==",
+      "outcome": "expired",
+      "before": 10000,
+      "after": 10000,
+      "receiptCID": "bafyreicwa7wiqmjccbpmtwocyrru3eatzkmkhtevfyc5tbeixlb47v6wjm",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbmdleHBpcmVkaXNpbXVsYXRlZPVjcHJmgGNyYW7YKlglAAFxEiB/iLEJGbWmmwX7Btsz7ggySE+KqMMWKyPishs8EVgyR2RtZXRhoGNzaWdYRO2hA0CEL64MBF5tPA1Zdo8b6yLIH+U4oJ5YnAGZwbP9//uJpIuwAQVyXdBiElOV/efNpNCIXrz+PSUKtAvesRjrvBgF"
+    },
+    {
+      "label": "Revoked before delivery",
+      "time": 1800000001,
+      "revoked": true,
+      "requestCID": "bafyreia3bfl4krbavvm4ixykp3tacb3m7l6qokshbqoae6twdxkahy5vdi",
+      "requestBlock": "qWFzWETtoQNAxRIEZP19DznaVReR9X/CkpsUBB01Hlb/pPMv7i2BKveQTaProEB5OuoSOOW5nX2oP2078hXmIo7aOYwZ/Fj0CmF2ZTAuOS4xY2F0dIGjYm5iomR1bml0cHRlc3QtbWlsbGktVVNERkNmYW1vdW50AWNjYW5rbGFiL3Jlc2VydmVkd2l0aHgcdXJuOmZpeHR1cmU6c3RvcmFnZS1iYXRjaC0wN2NhdWRYIu0B7FkMiDUnG8q4RnFStBMuy1kpSivtYZusrKxve+hf+x1jZXhwGmtTDIBjaXNzWCLtAfqDTWZZgUUy7Da89Uj6XHMoV43LY4POtmpFZziKXV91Y25iZhprSdIAY25uY2ZxdWV1ZWRjcHJmgdgqWCUAAXESILpOv3N11Dy8LizJQWUNCqsOqgz+yhOpB/Qb8AecCd6o",
+      "outcome": "revoked",
+      "before": 10000,
+      "after": 10000,
+      "receiptCID": "bafyreig532hboqr5nmhxnzacatplphw2dzujijlyf7er4hqsfe75y72kg4",
+      "receiptBlock": "omNvY22mYmZ4oWRmb3JrgGNpc3N4OGRpZDprZXk6ejZNa3ZNczF5N1dwYVZhaHBzMm9KUk40cFhuZ3M2ZnlKSEVUMjNIeVRaRE5jOWIyY291dKFlZXJyb3KiZnJlYXNvbmdyZXZva2VkaXNpbXVsYXRlZPVjcHJmgGNyYW7YKlglAAFxEiAbCVfFRCCtWcRfCn7mAQds+v0HKkcMHAJ6dh3UA+O1GmRtZXRhoGNzaWdYRO2hA0CcRG+MdwYBS1nR2K6Lbb2I3J3ImNCBIejIeJ+88hO9z2YNnMpZRoP3u9jUaJnOZ9Ll/eVPXBYZ3t+Gp3xovJAH"
+    }
+  ]
+}

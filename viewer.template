@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'none'; form-action 'none'">
+<title>Filecoin Agent Receipt Lab</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#163049;background:#f2f6fa;font:15px/1.5 system-ui,sans-serif}
+header{background:#122d48;color:white}header>div,main{max-width:1070px;margin:auto;padding:21px 24px}header b{font-size:20px;letter-spacing:-.4px}header>div,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header span{font-size:13px;color:#a6e3d3}h1{font-size:clamp(25px,4vw,36px);letter-spacing:-1px;margin:6px 0}p,h2{margin:0 0 9px}h2{font-size:19px}.wrap{display:grid;grid-template-columns:1.04fr 1.3fr;gap:20px;margin-top:22px}.box{padding:20px;border-radius:15px;background:white;border:1px solid #d5dee6;min-width:0}button{font-size:14px;font-weight:600;cursor:pointer;background:white;border:1px solid #b7c6d6;border-radius:8px;color:#14375f;padding:9px 13px}button:hover{background:#e8f4f0}button:focus-visible{outline:3px solid #e8ad40;outline-offset:1px}#cases button{display:flex;justify-content:space-between;align-items:center;width:100%;text-align:left;padding:8px 7px;border-radius:5px;border:0;border-bottom:1px solid #e0e9ed;font-size:13px;font-weight:500;gap:7px}#cases small{font-weight:600;white-space:nowrap}#cases button[aria-pressed=true]{background:#173655;color:#fff}.hero{background:#e1f3eb;padding:15px;border-radius:9px;color:#185a44;margin:7px 0 16px}.hero.bad{color:#8e3219;background:#fff0e8}.hero p{margin:4px 0;font-size:14px}.hint{font-size:13px;color:#415973}.meter{background:#e5edf3;height:9px;border-radius:6px;overflow:hidden;margin:6px 0 10px}.meter div{background:#28786b;height:100%}.numbers{font-size:23px;font-weight:700}dt{font-weight:700;font-size:12px;color:#52617d}dd{font:12px/1.45 ui-monospace,Menlo,monospace;overflow-wrap:anywhere;margin:3px 0 12px}.foot{font-size:13px;color:#52617d;max-width:950px;margin-top:18px}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}.box{padding:15px}main{padding:14px}.wrap section{order:-1}}
+</style>
+<header><div><b>Filecoin Agent Receipt Lab</b><span>Offline simulation / Test signatures</span></div></header>
+<main><h1>Did the retry reserve storage twice?</h1>
+<p>A storage agent has a seven-day allowance of 10 simulated USDFC. Its first reply disappears. Compare the next request with the original to see what the service recorded.</p>
+<div class="wrap"><aside class="box"><h2>12 test cases</h2><div id="cases"></div></aside>
+<section class="box"><h2 id="label"></h2><div class="row"><span class="numbers" id="amount"></span><span class="hint">Simulated USDFC used</span></div><div class="meter"><div id="fill"></div></div><p class="hint" id="change"></p>
+<div class="hero" id="status" role="status"><strong id="valid"></strong><p id="why"></p></div>
+<div class="row"><button id="flip">Alter one signed byte</button><button id="first">Inspect first reservation</button></div>
+<dl><dt>Invocation CID</dt><dd id="req"></dd><dt>Receipt CID</dt><dd id="rcp"></dd></dl>
+<p class="hint">The browser checks the signed outcome with an embedded Ed25519 test key. The identifiers show the original recorded run. The separate verifier checks the links and digests.</p></section></div>
+<p class="foot">No wallet, network or payment is involved. These fixtures were generated with ucanto 0.9.1 encoding and a separate EIP-712 approval. The proposed project would compare newer UCAN implementations across languages.</p></main>
+<script>
+const rows=__DATA__,key='__KEY__';
+const el=id=>document.getElementById(id);
+const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0));
+let chosen=2,altered=false,tick=0;
+rows.forEach((v,i)=>{const a=document.createElement('button');const name=document.createElement('span');name.textContent=v.label;
+const short=document.createElement('small');short.textContent=v.outcome==='approved'?'Applied':v.outcome==='replayed'?'Reused':'Declined';a.append(name,short);
+a.onclick=()=>select(i);el('cases').append(a);});
+async function paint(){
+ const n=++tick,r=rows[chosen];
+ Array.from(el('cases').children).forEach((a,i)=>a.setAttribute('aria-pressed',String(i===chosen)));
+ el('label').textContent=r.label;el('amount').textContent=(r.after/1000)+' of 10';
+ el('fill').style.width=r.after/100+'%';el('req').textContent=r.requestCID;el('rcp').textContent=r.receiptCID;
+ el('change').textContent='This attempt used '+((r.after-r.before)/1000)+' additional units.';
+ el('flip').textContent=altered?'Restore original bytes':'Alter one signed byte';
+ el('first').textContent=chosen===1?'Inspect retry':'Inspect first reservation';
+ const data=bytes(r.payload);if(altered)data[data.length-1]^=1;
+ try{
+  const k=await crypto.subtle.importKey('raw',bytes(key),'Ed25519',false,['verify']);
+  const ok=await crypto.subtle.verify('Ed25519',k,bytes(r.sig),data);
+  if(n!==tick)return;
+  el('status').className=ok?'hero':'hero bad';el('valid').textContent=ok?'Receipt signature verified':'Signature check failed';
+  el('why').textContent=!ok?'The changed bytes no longer match the service signature.':
+   r.outcome==='replayed'&&r.receiptCID===rows[1].receiptCID?'The original receipt was returned. Its identifier matches the first reservation. No extra units were used.':
+   r.outcome==='approved'?'The service recorded a new reservation against the shared limit.':'The service signed a refusal ('+r.outcome+'). The allowance stayed unchanged.';
+ }catch(e){if(n!==tick)return;el('status').className='hero bad';el('valid').textContent='Verification unavailable';el('why').textContent='Use a recent browser with Ed25519 support.'}
+}
+function select(i){chosen=i;altered=false;paint();}
+el('flip').onclick=()=>{altered=!altered;paint()};el('first').onclick=()=>select(chosen===1?2:1);paint();
+</script></html>
